@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Journey of Heat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #f4f7f6;
+            color: #1a202c;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .chart-container {
+                height: 400px;
+                max-height: 500px;
+            }
+        }
+        .flow-step {
+            background-color: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            flex: 1;
+            min-width: 130px;
+            border-bottom: 4px solid #00AEEF;
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00AEEF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+            transform: rotate(90deg);
+        }
+        @media (min-width: 768px) {
+            .flow-arrow {
+                transform: rotate(0deg);
+            }
+        }
+        .stat-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #00AEEF;
+            line-height: 1.2;
+        }
+        .stat-label {
+            font-size: 1rem;
+            color: #4a5568;
+            margin-top: 0.5rem;
+        }
+        .formula-box {
+            background-color: #e6f7ff;
+            border-left: 4px solid #00AEEF;
+            padding: 1rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2d3748;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <nav class="container mx-auto px-6 py-4">
+            <h1 class="text-3xl font-bold text-center" style="color: #00AEEF;">The Journey of Heat</h1>
+            <p class="text-center text-lg text-gray-600">Understanding Energy in Substances</p>
+        </nav>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section class="text-center mb-12">
+            <p class="text-xl max-w-3xl mx-auto text-gray-700">
+                When we add heat to a substance, its energy increases. But how? It can either get hotter, increasing its temperature, or it can change its state, like melting from solid to liquid. Let's explore these two key processes.
+            </p>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <section id="specific-heat" class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold mb-4 text-gray-800">1. Specific Heat Capacity (c)</h2>
+                <p class="mb-4 text-gray-700">
+                    This is the energy needed to raise the temperature of 1 kg of a substance by 1°C (or 1 Kelvin). Substances with a high specific heat, like water, require a lot of energy to heat up, but they also store that heat very effectively.
+                </p>
+                <div class="formula-box mb-6">
+                    Q = mcΔt
+                </div>
+                <p class="mb-4 text-gray-700">
+                    This chart compares the specific heat capacity of water to other common substances. Notice how much higher water's value is, which is why it's so critical for regulating climate and why it takes so long to boil a pot of water.
+                </p>
+                <div class="chart-container" style="max-width: 600px;">
+                    <canvas id="specificHeatChart"></canvas>
+                </div>
+            </section>
+
+            <section id="latent-heat" class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold mb-4 text-gray-800">2. Specific Latent Heat (L)</h2>
+                <p class="mb-4 text-gray-700">
+                    This is the "hidden" energy absorbed or released when 1 kg of a substance changes state (like melting or boiling) *at a constant temperature*. All the energy goes into breaking bonds, not raising the temperature.
+                </p>
+                <div class="formula-box mb-6">
+                    Q = mL
+                </div>
+                <p class="mb-4 text-gray-700">
+                    There are two main types. As the chart shows, it takes vastly more energy to turn water into steam (Vaporization) than it does to melt ice into water (Fusion). This is why steam carries so much energy.
+                </p>
+                <div class="chart-container" style="max-width: 600px;">
+                    <canvas id="latentHeatChart"></canvas>
+                </div>
+            </section>
+
+            <section id="heating-curve" class="bg-white rounded-lg shadow-lg p-6 md:col-span-2">
+                <h2 class="text-2xl font-bold mb-4 text-gray-800">3. The Full Journey: A Heating Curve</h2>
+                <p class="mb-6 text-gray-700">
+                    Let's put it all together. This graph shows the full journey of 1 kg of H₂O starting as ice at -10°C and ending as steam at 110°C, showing how temperature changes as we add energy.
+                </p>
+                <ul class="list-disc list-inside mb-6 space-y-1 text-gray-700">
+                    <li><span class="font-bold">Sloping Lines:</span> Temperature is rising. We use <span class="font-mono font-bold" style="color: #00AEEF;">Q = mcΔt</span>.</li>
+                    <li><span class="font-bold">Flat Plateaus:</span> State is changing at a constant temperature. We use <span class="font-mono font-bold" style="color: #ED008C;">Q = mL</span>.</li>
+                </ul>
+                <div class="chart-container" style="max-width: 900px;">
+                    <canvas id="heatingCurveChart"></canvas>
+                </div>
+            </section>
+
+            <section id="flowchart" class="bg-white rounded-lg shadow-lg p-6 md:col-span-2">
+                <h2 class="text-2xl font-bold mb-4 text-gray-800">Breaking Down the Calculation</h2>
+                <p class="mb-6 text-gray-700">
+                    To find the total energy for the journey above, we have to calculate the energy for each of the 5 steps separately and then add them all together.
+                </p>
+                <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 md:space-x-4 overflow-x-auto pb-4 w-full">
+                    <div class="flow-step flex-shrink-0">
+                        <h3 class="font-bold text-lg">Step 1</h3>
+                        <p>Heat Ice<br>(-10°C to 0°C)<br><span class="font-mono text-sm">Q = mc<sub>ice</sub>Δt</span></p>
+                    </div>
+                    <div class="flow-arrow flex-shrink-0" aria-hidden="true">&rarr;</div>
+                    <div class="flow-step flex-shrink-0">
+                        <h3 class="font-bold text-lg">Step 2</h3>
+                        <p>Melt Ice (at 0°C)<br><span class="font-mono text-sm">Q = mL<sub>fusion</sub></span></p>
+                    </div>
+                    <div class="flow-arrow flex-shrink-0" aria-hidden="true">&rarr;</div>
+                    <div class="flow-step flex-shrink-0">
+                        <h3 class="font-bold text-lg">Step 3</h3>
+                        <p>Heat Water<br>(0°C to 100°C)<br><span class="font-mono text-sm">Q = mc<sub>water</sub>Δt</span></p>
+                    </div>
+                    <div class="flow-arrow flex-shrink-0" aria-hidden="true">&rarr;</div>
+                    <div class="flow-step flex-shrink-0">
+                        <h3 class="font-bold text-lg">Step 4</h3>
+                        <p>Boil Water (at 100°C)<br><span class="font-mono text-sm">Q = mL<sub>vap</sub></span></p>
+                    </div>
+                    <div class="flow-arrow flex-shrink-0" aria-hidden="true">&rarr;</div>
+                    <div class="flow-step flex-shrink-0">
+                        <h3 class="font-bold text-lg">Step 5</h3>
+                        <p>Heat Steam<br>(100°C to 110°C)<br><span class="font-mono text-sm">Q = mc<sub>steam</sub>Δt</span></p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="applications" class="md:col-span-2">
+                <h2 class="text-3xl font-bold text-center mb-6 text-gray-800">Real-World Applications</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="stat-card">
+                        <h3 class="text-xl font-bold mb-2">Land & Sea Breezes</h3>
+                        <p class="text-gray-700">
+                            Land has a <span class="font-bold" style="color: #F7941E;">low specific heat</span>, heating up and cooling down quickly. Water has a <span class="font-bold" style="color: #00AEEF;">high specific heat</span>, changing temperature slowly. This difference creates coastal breezes.
+                        </p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="text-xl font-bold mb-2">Cooking & Cooling</h3>
+                        <p class="text-gray-700">
+                            A food steamer uses the massive <span class="font-bold" style="color: #ED008C;">latent heat of vaporization</span>. Steam condensing on food transfers a huge amount of energy. This is also why a steam burn is so severe.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+    
+    <footer class="text-center p-6 mt-12 bg-gray-800 text-gray-300">
+        <p>Infographic by Canvas Infographics. Data sourced from physics unit analysis.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const primaryColor = '#00AEEF';
+            const secondaryColor = '#ED008C';
+            const accent1 = '#8DC63F';
+            const accent2 = '#F7941E';
+            const iceColor = '#A0E0FF';
+            
+            function processLabel(label) {
+                const maxLength = 16;
+                if (typeof label !== 'string' || label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + ' ' + word).trim().length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                }
+                if (currentLine) {
+                    lines.push(currentLine.trim());
+                }
+                return lines;
+            }
+
+            const tooltipTitleCallback = function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            
+            const sharedTooltipConfig = {
+                callbacks: {
+                    title: tooltipTitleCallback
+                }
+            };
+
+            var specificHeatCtx = document.getElementById('specificHeatChart').getContext('2d');
+            new Chart(specificHeatCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Water', 'Ice', 'Aluminum (Kettle)', 'Land (Sand/Soil)'],
+                    datasets: [{
+                        label: 'Specific Heat Capacity (J/kg·K)',
+                        data: [4200, 2100, 900, 830],
+                        backgroundColor: [primaryColor, iceColor, accent2, accent1],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: sharedTooltipConfig
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'J / kg·K',
+                                font: { family: 'Times New Roman' }
+                            },
+                            ticks: { font: { family: 'Times New Roman' } }
+                        },
+                        x: {
+                             ticks: { font: { family: 'Times New Roman' } }
+                        }
+                    }
+                }
+            });
+
+            const latentHeatLabels = [
+                'Latent Heat of Fusion (Melting)',
+                'Latent Heat of Vaporization (Boiling)'
+            ].map(processLabel);
+            
+            var latentHeatCtx = document.getElementById('latentHeatChart').getContext('2d');
+            new Chart(latentHeatCtx, {
+                type: 'bar',
+                data: {
+                    labels: latentHeatLabels,
+                    datasets: [{
+                        label: 'Specific Latent Heat (J/kg)',
+                        data: [333000, 2300000],
+                        backgroundColor: [secondaryColor, accent1],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: sharedTooltipConfig
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Joules / kg',
+                                font: { family: 'Times New Roman' }
+                            },
+                            ticks: { font: { family: 'Times New Roman' } }
+                        },
+                        x: {
+                             ticks: { font: { family: 'Times New Roman' } }
+                        }
+                    }
+                }
+            });
+
+            var heatingCurveCtx = document.getElementById('heatingCurveChart').getContext('2d');
+            new Chart(heatingCurveCtx, {
+                type: 'line',
+                data: {
+                    labels: [0, 21, 354, 774, 3074, 3094],
+                    datasets: [{
+                        label: 'Temperature (°C)',
+                        data: [-10, 0, 0, 100, 100, 110],
+                        borderColor: primaryColor,
+                        backgroundColor: 'rgba(0, 174, 239, 0.1)',
+                        fill: true,
+                        tension: 0,
+                        pointRadius: 5,
+                        pointBackgroundColor: secondaryColor
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    return 'Energy Added: ' + item.label + ' kJ';
+                                },
+                                label: function(tooltipItem) {
+                                    return 'Temperature: ' + tooltipItem.raw + ' °C';
+                                }
+                            },
+                            titleFont: { family: 'Times New Roman' },
+                            bodyFont: { family: 'Times New Roman' }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Total Energy Added (kJ)',
+                                font: { family: 'Times New Roman' }
+                            },
+                            ticks: { font: { family: 'Times New Roman' } }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Temperature (°C)',
+                                font: { family: 'Times New Roman' }
+                            },
+                            ticks: { font: { family: 'Times New Roman' } }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
